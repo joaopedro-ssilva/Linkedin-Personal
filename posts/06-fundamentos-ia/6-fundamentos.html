@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O código roda, mas tá certo?</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #fdfcf7; }
+  svg { display: block; }
+  text { font-family: "Kalam", "Comic Sans MS", cursive; fill: #1e1e1e; }
+  .t-title { font-size: 66px; font-weight: 700; }
+  .t-title2 { font-size: 60px; font-weight: 700; fill: #c76a12; }
+  .t-label { font-size: 26px; font-weight: 400; fill: #666; }
+  .t-stamp { font-size: 34px; font-weight: 700; fill: #2f8a3b; }
+  .t-lens { font-size: 34px; font-weight: 700; }
+  .t-note { font-size: 30px; font-weight: 700; }
+  .t-foot { font-size: 36px; font-weight: 700; }
+  .mid { text-anchor: middle; }
+</style>
+</head>
+<body>
+<svg id="c" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+  const svg = document.getElementById('c');
+  const rc = rough.svg(svg);
+  const INK = '#1e1e1e';
+  let seed = 31;
+  const base = () => ({ stroke: INK, strokeWidth: 2.4, roughness: 1.3, seed: seed++ });
+  const add = (n) => svg.appendChild(n);
+  function text(x, y, str, cls) {
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('class', cls);
+    t.textContent = str; add(t); return t;
+  }
+  function arrow(x1, y1, x2, y2) {
+    add(rc.line(x1, y1, x2, y2, base()));
+    const a = Math.atan2(y2 - y1, x2 - x1), L = 20, s = 0.45;
+    add(rc.line(x2, y2, x2 - L * Math.cos(a - s), y2 - L * Math.sin(a - s), base()));
+    add(rc.line(x2, y2, x2 - L * Math.cos(a + s), y2 - L * Math.sin(a + s), base()));
+  }
+
+  // título
+  text(540, 112, 'o código roda.', 't-title mid');
+  text(540, 186, 'mas tá certo?', 't-title2 mid');
+  add(rc.line(360, 206, 720, 202, { stroke: '#e6a117', strokeWidth: 6, roughness: 1.6, seed: seed++ }));
+
+  // caixa do output da IA com linhas de "código"
+  add(rc.rectangle(140, 250, 800, 290, Object.assign(base(), {
+    fill: '#b3d4f2', fillStyle: 'hachure', hachureGap: 9, fillWeight: 1.2, hachureAngle: -41
+  })));
+  text(166, 288, 'output da IA', 't-label');
+  const rows = [[190, 440], [230, 470], [230, 640], [190, 420], [230, 580], [270, 380]];
+  rows.forEach(([x, w], i) => {
+    add(rc.line(x, 330 + i * 34, x + w, 330 + i * 34,
+      { stroke: '#555', strokeWidth: 3, roughness: 1.1, seed: seed++ }));
+  });
+
+  // carimbo "roda"
+  const stamp = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  stamp.setAttribute('transform', 'rotate(-8 790 300)');
+  stamp.appendChild(rc.rectangle(700, 272, 190, 64, { stroke: '#2f8a3b', strokeWidth: 3, roughness: 1.2, seed: seed++ }));
+  add(stamp);
+  const st = text(795, 316, '✓ roda', 't-stamp mid');
+  st.setAttribute('transform', 'rotate(-8 790 300)');
+
+  // lupa
+  arrow(540, 545, 540, 610);
+  add(rc.circle(540, 690, 140, Object.assign(base(), {
+    fill: '#ffd3a8', fillStyle: 'hachure', hachureGap: 8, fillWeight: 1.3, hachureAngle: -41, strokeWidth: 3
+  })));
+  add(rc.line(590, 740, 650, 800, Object.assign(base(), { strokeWidth: 8 })));
+  text(680, 700, 'fundamentos', 't-lens');
+
+  // post-its com os bugs
+  const notes = [
+    { x: 80,  y: 840,  fill: '#f6dc8c', l1: '0,1 + 0,2 =', l2: '0,30000000000000004' },
+    { x: 560, y: 840,  fill: '#f6bcc3', l1: 'erro 422 devolvendo', l2: 'a senha digitada' },
+    { x: 80,  y: 1040, fill: '#bfe3b0', l1: 'todo usuário', l2: 'com o mesmo IP' },
+    { x: 560, y: 1040, fill: '#c9b8f0', l1: 'toque duplo =', l2: '2 requisições' },
+  ];
+  for (const n of notes) {
+    add(rc.rectangle(n.x, n.y, 440, 160, Object.assign(base(), {
+      fill: n.fill, fillStyle: 'hachure', hachureGap: 7, fillWeight: 1.4, hachureAngle: -41
+    })));
+    text(n.x + 220, n.y + 70, n.l1, 't-note mid');
+    text(n.x + 220, n.y + 115, n.l2, 't-note mid');
+  }
+  // ligações da lupa até os post-its
+  [[480, 750, 330, 838], [600, 752, 760, 838]].forEach(([a, b, c, d]) =>
+    add(rc.line(a, b, c, d, { stroke: '#888', strokeWidth: 1.8, roughness: 1.2, seed: seed++ })));
+
+  // rodapé
+  text(540, 1278, 'a IA escreve. quem julga ainda é você.', 't-foot mid');
+</script>
+</body>
+</html>

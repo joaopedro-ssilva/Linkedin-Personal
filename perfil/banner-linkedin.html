@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Banner LinkedIn</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #140805; }
+  .banner {
+    position: relative;
+    width: 1584px; height: 396px;
+    background: #140805;
+    overflow: hidden;
+    font-family: "Space Grotesk", sans-serif;
+  }
+  svg.lines { position: absolute; inset: 0; }
+  .text {
+    position: absolute;
+    right: 96px; top: 62px;
+    text-align: right;
+  }
+  .headline {
+    font-size: 66px; font-weight: 700; line-height: 1.04;
+    color: #f4efe9; letter-spacing: -0.5px;
+  }
+  .headline .hl { color: #ff6a1a; }
+  .cursor {
+    display: inline-block; width: 30px; height: 7px;
+    background: #ff6a1a; margin-left: 8px; vertical-align: 6px;
+  }
+  .sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 21px; color: #a8998e; margin-top: 16px;
+  }
+  .coffee { width: 30px; height: 30px; margin-left: 12px; vertical-align: -6px; }
+  .tags {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18px; font-weight: 600; color: #ff6a1a;
+    letter-spacing: 3px; text-transform: uppercase; margin-top: 14px;
+  }
+  .email {
+    position: absolute; right: 96px; bottom: 34px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 19px; color: #ff6a1a; letter-spacing: 1.5px;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <svg class="lines" width="1584" height="396" viewBox="0 0 1584 396" xmlns="http://www.w3.org/2000/svg"></svg>
+
+  <div class="text">
+    <div class="headline">construo coisas legais<br>pra <span class="hl">internet</span><span class="cursor"></span></div>
+    <div class="sub">(e tento fazer elas não quebrarem)<svg class="coffee" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4c-1.5 1.6 1.5 2.6 0 4.2M16 3c-1.5 1.6 1.5 2.6 0 4.2M21 4c-1.5 1.6 1.5 2.6 0 4.2" fill="none" stroke="#ff6a1a" stroke-width="1.8" stroke-linecap="round"/><path d="M6 11h19v8a7 7 0 0 1-7 7h-5a7 7 0 0 1-7-7z" fill="none" stroke="#ff6a1a" stroke-width="2.2" stroke-linejoin="round"/><path d="M25 13.5h1.5a3.5 3.5 0 0 1 0 7H25" fill="none" stroke="#ff6a1a" stroke-width="2.2"/><path d="M4 29h23" stroke="#ff6a1a" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div class="tags">backend · dados · IA</div>
+  </div>
+
+  <div class="email">jpsx.silva@gmail.com</div>
+</div>
+<script>
+  // leque de linhas saindo do canto inferior esquerdo, como no banner atual
+  const svg = document.querySelector('svg.lines');
+  const ox = 360, oy = 396;
+  const targets = [];
+  for (let i = 0; i <= 14; i++) targets.push([0, 396 - i * 28]);
+  for (let i = 1; i <= 9; i++) targets.push([i * 30, 0]);
+  targets.forEach(([x, y], i) => {
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', ox); l.setAttribute('y1', oy);
+    l.setAttribute('x2', x); l.setAttribute('y2', y);
+    l.setAttribute('stroke', '#ff6a1a');
+    l.setAttribute('stroke-width', '1.4');
+    l.setAttribute('stroke-opacity', (0.95 - i * 0.025).toFixed(2));
+    svg.appendChild(l);
+  });
+</script>
+</body>
+</html>

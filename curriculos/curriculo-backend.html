@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo João Pedro da Silva Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 12mm 15mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Lato", "Calibri", "Segoe UI", sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.34;
+    color: #1d1d1d;
+    background: #fff;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header { text-align: center; margin-bottom: 9pt; }
+  h1 { font-size: 19pt; font-weight: 900; letter-spacing: 0.4pt; }
+  .role { font-size: 11.5pt; font-weight: 700; color: #b4501b; margin-top: 1pt; }
+  .contact { font-size: 9pt; color: #444; margin-top: 3pt; }
+
+  h2 {
+    font-size: 9.6pt;
+    font-weight: 900;
+    letter-spacing: 1.4pt;
+    text-transform: uppercase;
+    border-bottom: 0.8pt solid #9a9a9a;
+    padding-bottom: 1.5pt;
+    margin: 8pt 0 3.5pt;
+  }
+  section > p { text-align: justify; }
+
+  .item { margin-bottom: 4pt; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .item-head strong { font-size: 10.1pt; }
+  .item-head .muted { white-space: nowrap; }
+  .muted { color: #555; font-size: 9pt; }
+  .sub { font-style: italic; color: #555; font-size: 9pt; }
+
+  ul { padding-left: 13pt; margin-top: 1.5pt; }
+  li { margin-bottom: 1pt; }
+
+  .skills p { margin-bottom: 1.5pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>JOÃO PEDRO DA SILVA SILVA</h1>
+  <div class="role">Desenvolvedor Backend · Python, SQL e Dados</div>
+  <div class="contact">Pelotas, RS · +55 53 99128-2947 · jpsx.silva@gmail.com</div>
+  <div class="contact">linkedin.com/in/joaopedro-ssilva · github.com/joaopedro-ssilva</div>
+</header>
+
+<section>
+  <h2>Resumo</h2>
+  <p>Desenvolvedor backend com base em engenharia de dados. Construo APIs em Python com FastAPI e PostgreSQL e coloco em produção com Docker, testes automatizados e integração contínua. No estágio da Compass UOL construí um data lake na AWS, da ingestão dos dados brutos até os dashboards. Hoje desenvolvo sistemas sob medida como freelancer. Busco vaga como desenvolvedor backend, CLT ou PJ.</p>
+</section>
+
+<section>
+  <h2>Experiência</h2>
+
+  <div class="item">
+    <div class="item-head"><strong>Desenvolvedor Freelancer · BiiG Studio</strong><span class="muted">Fev 2026 – Atual</span></div>
+    <div class="sub">Sistemas e sites sob medida para pequenas e médias empresas · biigstudio.com.br</div>
+    <ul>
+      <li>Desenvolvi sistemas de gestão sob medida, com cadastros, permissões por perfil de usuário e relatórios operacionais.</li>
+      <li>Modelei bancos relacionais e escrevi consultas SQL para relatórios, rotinas de conferência e integridade dos registros.</li>
+      <li>Desenvolvi APIs em Node.js, integrei APIs REST de terceiros e automatizei rotinas que eram feitas à mão.</li>
+      <li>Conduzo o projeto do levantamento de requisitos à implantação, manutenção e treinamento dos usuários. Também construo sites institucionais em React e Next.js.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><strong>Estagiário de Engenharia de Dados · Compass UOL</strong><span class="muted">Jul 2025 – Dez 2025</span></div>
+    <ul>
+      <li>Construí um data lake na AWS em camadas (raw, trusted e refined), processando milhões de registros, com enriquecimento via API externa em funções Lambda escritas em Python.</li>
+      <li>Transformei os dados com PySpark no AWS Glue, gravando em Parquet para reduzir custo e tempo de consulta, e modelei a camada refined em Star Schema com catalogação por Glue Crawlers.</li>
+      <li>Usei Docker para testar as transformações localmente antes de rodar na nuvem, reduzindo custos.</li>
+      <li>Validei o pipeline com SQL no Athena e entreguei dashboards no QuickSight, avaliados positivamente pelos técnicos.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><strong>Produtor de Eventos · Autônomo</strong><span class="muted">Ago 2024 – Jun 2026</span></div>
+    <ul>
+      <li>Produzi eventos com público médio de mais de 1.000 pessoas, cuidando de orçamento, fornecedores e operação, e decidindo preço e divulgação a partir dos dados de venda.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projeto</h2>
+  <div class="item">
+    <div class="item-head"><strong>Day UP · app de rotina em produção</strong><span class="muted">dayup.biigstudio.com.br · github.com/joaopedro-ssilva/DayUP</span></div>
+    <ul>
+      <li>API em FastAPI, SQLAlchemy e Alembic sobre PostgreSQL, Redis para sessões e rate limit, front em React.</li>
+      <li>Deploy com Docker Compose numa VM ARM da Oracle Cloud, com Caddy e HTTPS automático, banco e Redis sem porta exposta, backup diário e custo de infraestrutura zero.</li>
+      <li>Login com sessão no servidor (cookie HttpOnly), senhas em Argon2, proteção contra CSRF e rate limit.</li>
+      <li>85 testes com pytest rodando no GitHub Actions a cada push. A regra de negócio fica isolada das rotas, o que permitiu testá-la sozinha e achar bugs de lógica.</li>
+      <li>Erros de validação não devolvem o que foi digitado (como a senha), o login leva o mesmo tempo com ou sem e-mail cadastrado e trocar a senha encerra as outras sessões abertas.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Formação e certificação</h2>
+  <div class="item">
+    <div class="item-head"><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas · UNISenac Pelotas</strong><span class="muted">Conclusão prevista: Dez 2026</span></div>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>AWS Certified Cloud Practitioner</strong><span class="muted">Dez 2025</span></div>
+  </div>
+</section>
+
+<section class="skills">
+  <h2>Competências</h2>
+  <p><strong>Backend:</strong> Python, FastAPI, SQLAlchemy, Node.js, APIs REST, pytest</p>
+  <p><strong>Banco de dados:</strong> SQL, PostgreSQL, Redis, modelagem relacional e dimensional (Star Schema)</p>
+  <p><strong>Infra e DevOps:</strong> Docker, Docker Compose, GitHub Actions, Linux, Caddy, Git</p>
+  <p><strong>Nuvem e dados:</strong> AWS (S3, Lambda, Glue, Athena, QuickSight), Oracle Cloud, PySpark, ETL, data lake em camadas</p>
+  <p><strong>Frontend:</strong> React, Next.js, JavaScript, HTML/CSS</p>
+  <p><strong>Idiomas:</strong> Português nativo · Inglês intermediário (leitura técnica fluente)</p>
+</section>
+
+</body>
+</html>

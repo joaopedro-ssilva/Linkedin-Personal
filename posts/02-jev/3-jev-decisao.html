@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jev: uma IA que só decide</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #fdfcf7; }
+  svg { display: block; }
+  text { font-family: "Kalam", "Comic Sans MS", cursive; fill: #1e1e1e; }
+  .t-title { font-size: 58px; font-weight: 700; }
+  .t-sub { font-size: 27px; font-weight: 400; fill: #555; }
+  .t-label { font-size: 24px; font-weight: 400; fill: #666; }
+  .t-big { font-size: 46px; font-weight: 700; }
+  .t-body { font-size: 32px; font-weight: 700; }
+  .t-note { font-size: 26px; font-weight: 400; fill: #444; }
+  .t-warn { font-size: 26px; font-weight: 400; fill: #b4501b; }
+  .t-foot { font-size: 30px; font-weight: 700; }
+  .mid { text-anchor: middle; }
+  .end { text-anchor: end; }
+</style>
+</head>
+<body>
+<svg id="c" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+  const svg = document.getElementById('c');
+  const rc = rough.svg(svg);
+  const INK = '#1e1e1e';
+  let seed = 11;
+  const base = () => ({ stroke: INK, strokeWidth: 2.4, roughness: 1.3, seed: seed++ });
+  const add = (n) => svg.appendChild(n);
+
+  function box(x, y, w, h, fill) {
+    const o = base();
+    if (fill) Object.assign(o, { fill, fillStyle: 'hachure', hachureGap: 7, fillWeight: 1.4, hachureAngle: -41 });
+    add(rc.rectangle(x, y, w, h, o));
+  }
+  function arrow(x1, y1, x2, y2) {
+    add(rc.line(x1, y1, x2, y2, base()));
+    const a = Math.atan2(y2 - y1, x2 - x1), L = 20, s = 0.45;
+    add(rc.line(x2, y2, x2 - L * Math.cos(a - s), y2 - L * Math.sin(a - s), base()));
+    add(rc.line(x2, y2, x2 - L * Math.cos(a + s), y2 - L * Math.sin(a + s), base()));
+  }
+  function text(x, y, str, cls) {
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('class', cls);
+    t.textContent = str; add(t); return t;
+  }
+
+  // título
+  text(80, 112, 'uma IA que só decide', 't-title');
+  add(rc.line(80, 136, 640, 132, { stroke: '#e6a117', strokeWidth: 6, roughness: 1.6, seed: seed++ }));
+  text(80, 190, 'Jev, da TypeSafe AI: entra texto e pergunta, sai a decisão', 't-sub');
+
+  // entradas
+  box(80, 240, 440, 180, '#f6dc8c');
+  text(104, 276, 'o texto', 't-label');
+  text(300, 330, '"ganhe R$ 500 por dia,', 't-body mid');
+  text(300, 372, 'link na bio!!"', 't-body mid');
+  text(300, 406, '(comentário num vídeo)', 't-label mid');
+
+  box(560, 240, 440, 180, null);
+  text(584, 276, 'a pergunta', 't-label');
+  text(780, 330, 'isso fere a regra', 't-body mid');
+  text(780, 372, 'de spam?', 't-body mid');
+  text(780, 406, '(sim ou não)', 't-label mid');
+
+  arrow(300, 422, 450, 528);
+  arrow(780, 422, 630, 528);
+
+  // modelo
+  box(330, 532, 420, 136, '#b3d4f2');
+  text(540, 596, 'Jev', 't-big mid');
+  text(540, 640, 'não escreve nada, só responde', 't-note mid');
+
+  arrow(540, 670, 540, 758);
+  text(562, 724, 'em até meio segundo', 't-note');
+
+  // saída
+  box(200, 762, 680, 210, '#bfe3b0');
+  text(224, 798, 'a resposta', 't-label');
+  text(250, 858, 'sim', 't-body');
+  add(rc.rectangle(330, 830, 400, 34, { stroke: INK, strokeWidth: 2, roughness: 1, fill: '#1e1e1e', fillStyle: 'zigzag', hachureGap: 5, fillWeight: 1.6, seed: seed++ }));
+  text(750, 858, '92%', 't-body');
+  text(250, 924, 'não', 't-body');
+  add(rc.rectangle(330, 896, 36, 34, { stroke: INK, strokeWidth: 2, roughness: 1, fill: '#1e1e1e', fillStyle: 'zigzag', hachureGap: 5, fillWeight: 1.6, seed: seed++ }));
+  text(386, 924, '8%', 't-body');
+  text(858, 956, '(números de exemplo)', 't-label end');
+
+  arrow(400, 974, 300, 1054);
+  arrow(680, 974, 780, 1054);
+
+  // o que o sistema faz com a resposta
+  box(80, 1058, 440, 120, null);
+  text(300, 1108, 'certeza alta', 't-body mid');
+  text(300, 1150, 'o sistema bloqueia sozinho', 't-note mid');
+
+  box(560, 1058, 440, 120, '#f6bcc3');
+  text(780, 1108, 'ficou na dúvida', 't-body mid');
+  text(780, 1150, 'vai pra uma pessoa olhar', 't-note mid');
+
+  // rodapé
+  text(80, 1252, 'também responde:', 't-note');
+  text(80, 1294, 'escolha entre opções e nota', 't-foot');
+  text(1000, 1252, 'custo divulgado:', 't-note end');
+  text(1000, 1294, '~US$ 0,04 por milhão de tokens', 't-foot end');
+</script>
+</body>
+</html>

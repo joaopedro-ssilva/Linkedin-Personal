@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo João Pedro da Silva Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 12mm 15mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Lato", "Calibri", "Segoe UI", sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.34;
+    color: #1d1d1d;
+    background: #fff;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header { text-align: center; margin-bottom: 9pt; }
+  h1 { font-size: 19pt; font-weight: 900; letter-spacing: 0.4pt; }
+  .role { font-size: 11.5pt; font-weight: 700; color: #b4501b; margin-top: 1pt; }
+  .contact { font-size: 9pt; color: #444; margin-top: 3pt; }
+
+  h2 {
+    font-size: 9.6pt;
+    font-weight: 900;
+    letter-spacing: 1.4pt;
+    text-transform: uppercase;
+    border-bottom: 0.8pt solid #9a9a9a;
+    padding-bottom: 1.5pt;
+    margin: 8pt 0 3.5pt;
+  }
+  section > p { text-align: justify; }
+
+  .item { margin-bottom: 4pt; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .item-head strong { font-size: 10.1pt; }
+  .item-head .muted { white-space: nowrap; }
+  .muted { color: #555; font-size: 9pt; }
+  .sub { font-style: italic; color: #555; font-size: 9pt; }
+
+  ul { padding-left: 13pt; margin-top: 1.5pt; }
+  li { margin-bottom: 1pt; }
+
+  .skills p { margin-bottom: 1.5pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>JOÃO PEDRO DA SILVA SILVA</h1>
+  <div class="role">Desenvolvedor Backend Python · APIs, SQL e Dados</div>
+  <div class="contact">Pelotas, RS · +55 53 99128-2947 · jpsx.silva@gmail.com</div>
+  <div class="contact">linkedin.com/in/joaopedro-ssilva · github.com/joaopedro-ssilva</div>
+</header>
+
+<section>
+  <h2>Resumo</h2>
+  <p>Desenvolvedor backend com base em engenharia de dados. Construo APIs REST em Python com FastAPI e PostgreSQL, com testes de unidade e de integração, pipeline de CI e deploy com Docker em Linux. Tenho cuidado com segurança de API: autenticação por sessão, proteção contra CSRF, rate limit e respostas de erro que não vazam dados. No estágio da Compass UOL construí um data lake na AWS, e hoje desenvolvo sistemas sob medida como freelancer. Uso IA no dia a dia (Claude Code e Codex CLI) para ganhar velocidade, revisando tudo o que vai para produção.</p>
+</section>
+
+<section>
+  <h2>Projeto em destaque</h2>
+  <div class="item">
+    <div class="item-head"><strong>Day UP · app de rotina em produção</strong><span class="muted">dayup.biigstudio.com.br · github.com/joaopedro-ssilva/DayUP</span></div>
+    <ul>
+      <li>API REST em Python com FastAPI, SQLAlchemy e migrações com Alembic sobre PostgreSQL, Redis para sessões e rate limit, front em React.</li>
+      <li>85 testes com pytest: regra de negócio isolada das rotas e testada sozinha, mais testes de integração das rotas da API contra PostgreSQL e Redis reais.</li>
+      <li>CI no GitHub Actions a cada push, com lint (ruff), testes e build do front. Deploy com Docker Compose numa VM Linux da Oracle Cloud, Caddy com HTTPS automático e backup diário do banco.</li>
+      <li>Segurança: sessão no servidor com cookie HttpOnly, senhas em Argon2, CSRF, rate limit no login, erros de validação que não devolvem a senha digitada e login com o mesmo tempo de resposta com ou sem e-mail cadastrado.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Experiência</h2>
+
+  <div class="item">
+    <div class="item-head"><strong>Desenvolvedor Freelancer · BiiG Studio</strong><span class="muted">Fev 2026 – Atual</span></div>
+    <div class="sub">Sistemas e sites sob medida para pequenas e médias empresas · biigstudio.com.br</div>
+    <ul>
+      <li>Sistema para uma concessionária com CRM, ERP e emissão de nota fiscal, com um agente de IA que recebe pedidos pelo WhatsApp ou pelo chat e faz as alterações no sistema.</li>
+      <li>Modelei bancos relacionais e escrevi consultas SQL para relatórios, rotinas de conferência e integridade dos registros.</li>
+      <li>Desenvolvi APIs em Node.js e integrei APIs REST de terceiros. Conduzo o projeto do levantamento de requisitos à implantação e manutenção.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><strong>Estagiário de Engenharia de Dados · Compass UOL</strong><span class="muted">Jul 2025 – Dez 2025</span></div>
+    <ul>
+      <li>Construí um data lake na AWS em camadas (raw, trusted e refined) com milhões de registros: enriquecimento via API com Lambda em Python, transformações em PySpark no Glue gravando em Parquet e modelagem em Star Schema.</li>
+      <li>Validei o pipeline com SQL no Athena e entreguei dashboards no QuickSight, avaliados positivamente pelos técnicos.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><strong>Produtor de Eventos · Autônomo</strong><span class="muted">Ago 2024 – Jun 2026</span></div>
+    <ul>
+      <li>Eventos com público médio de mais de 1.000 pessoas, decidindo preço e divulgação a partir dos dados de venda.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Outro projeto</h2>
+  <div class="item">
+    <div class="item-head"><strong>Simulador de Entrevista com LLM</strong><span class="muted">github.com/joaopedro-ssilva/simulator-entrevista-llm</span></div>
+    <ul>
+      <li>Backend em FastAPI integrado a um serviço externo de IA (OpenRouter), com streaming, retry com backoff em erros 429 e 5xx, fallback entre 5 modelos e logs de cada falha.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Formação e certificação</h2>
+  <div class="item">
+    <div class="item-head"><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas · UNISenac Pelotas</strong><span class="muted">Conclusão prevista: Dez 2026</span></div>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>AWS Certified Cloud Practitioner</strong><span class="muted">Dez 2025</span></div>
+  </div>
+</section>
+
+<section class="skills">
+  <h2>Competências</h2>
+  <p><strong>Backend:</strong> Python, FastAPI, SQLAlchemy, Alembic, APIs REST, pytest, Node.js</p>
+  <p><strong>Banco de dados:</strong> SQL, PostgreSQL, Redis, modelagem relacional e dimensional</p>
+  <p><strong>Infra:</strong> Docker, Docker Compose, GitHub Actions (CI), Linux e terminal, Git, Caddy</p>
+  <p><strong>Nuvem e dados:</strong> AWS (S3, Lambda, Glue, Athena, QuickSight), PySpark</p>
+  <p><strong>Frontend:</strong> React, Next.js, TypeScript</p>
+  <p><strong>Idiomas:</strong> Português nativo · Inglês intermediário (leitura técnica fluente)</p>
+</section>
+
+</body>
+</html>
