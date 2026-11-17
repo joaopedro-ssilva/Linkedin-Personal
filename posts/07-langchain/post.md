@@ -1,7 +1,7 @@
 # #7 · O que o LangChain faz (aprendendo em público)
 
 **Status:** rascunho (17/11/2026).
-**Imagem sugerida:** print do diff antes/depois do código do simulador.
+**Imagem:** `7-langchain.png` (1080×1350, estilo Excalidraw da referência que o João mandou, fundo branco, emojis; fonte `7-langchain.html`): 🦜🔗 LangChain no centro com setas para troca de modelo, resposta no formato certo, seus dados (RAG) e ferramentas e agentes; rodapé "já tô usando o 🤖 num agente que mexe num sistema meu". Alternativa melhor se ele tiver: print real do agente (cobrindo dados do cliente).
 
 ## Texto (versão informativa, pedida pelo João)
 

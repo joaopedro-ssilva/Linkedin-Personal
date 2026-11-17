@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O que o LangChain faz</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  svg { display: block; }
+  text { font-family: "Kalam", "Comic Sans MS", cursive; fill: #1e1e1e; }
+  .emoji { font-family: "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif; }
+  .t-title { font-size: 46px; font-weight: 400; fill: #555; }
+  .t-center { font-size: 76px; font-weight: 700; }
+  .t-label { font-size: 38px; font-weight: 400; }
+  .t-box { font-size: 30px; font-weight: 700; }
+  .t-code { font-size: 32px; font-weight: 700; font-family: "Consolas", "Courier New", monospace; }
+  .mid { text-anchor: middle; }
+</style>
+</head>
+<body>
+<svg id="c" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+  const svg = document.getElementById('c');
+  const rc = rough.svg(svg);
+  const INK = '#1e1e1e';
+  let seed = 41;
+  const base = () => ({ stroke: INK, strokeWidth: 2.6, roughness: 1.1, seed: seed++ });
+  const add = (n) => svg.appendChild(n);
+  function text(x, y, str, cls) {
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('class', cls);
+    t.textContent = str; add(t); return t;
+  }
+  // seta curva (quadrática) com ponta calculada pela tangente no fim
+  function curve(x1, y1, cx, cy, x2, y2) {
+    add(rc.path(`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, Object.assign(base(), { fill: 'none' })));
+    const a = Math.atan2(y2 - cy, x2 - cx), L = 26, s = 0.42;
+    const tip = `M ${x2 - L * Math.cos(a - s)} ${y2 - L * Math.sin(a - s)} L ${x2} ${y2} L ${x2 - L * Math.cos(a + s)} ${y2 - L * Math.sin(a + s)} Z`;
+    add(rc.path(tip, { stroke: INK, strokeWidth: 2, fill: INK, fillStyle: 'solid', roughness: 0.6, seed: seed++ }));
+  }
+
+  text(540, 96, 'o que o LangChain faz', 't-title mid');
+
+  // centro
+  text(215, 700, '🦜🔗', 'emoji t-center');
+  text(430, 700, 'LangChain', 't-center');
+
+  // 1. troca de modelo (canto superior esquerdo)
+  [['OpenAI', 70, 200], ['Anthropic', 70, 280], ['Gemini', 70, 360]].forEach(([n, x, y], i) => {
+    add(rc.rectangle(x + i * 26, y, 250, 62, Object.assign(base(), { fill: '#fff', fillStyle: 'solid' })));
+    text(x + i * 26 + 125, y + 42, n, 't-box mid');
+  });
+  text(230, 500, 'troca de modelo', 't-label mid');
+  curve(380, 640, 300, 600, 260, 530);
+
+  // 2. resposta no formato certo (canto superior direito)
+  add(rc.rectangle(650, 190, 360, 230, Object.assign(base(), { fill: '#fff8e1', fillStyle: 'solid' })));
+  text(680, 250, '{', 't-code');
+  text(710, 300, '"nota": 8,', 't-code');
+  text(710, 350, '"fortes": [...]', 't-code');
+  text(680, 400, '}', 't-code');
+  text(830, 490, 'resposta no', 't-label mid');
+  text(830, 535, 'formato certo', 't-label mid');
+  curve(700, 640, 760, 610, 800, 560);
+
+  // 3. seus dados / RAG (canto inferior esquerdo)
+  text(70, 1000, '📄📄', 'emoji').setAttribute('font-size', '96');
+  text(250, 1000, '📁', 'emoji').setAttribute('font-size', '110');
+  text(230, 1090, 'seus dados (RAG)', 't-label mid');
+  curve(380, 740, 300, 790, 250, 880);
+
+  // 4. ferramentas e agentes (canto inferior direito)
+  text(700, 1000, '🤖', 'emoji').setAttribute('font-size', '120');
+  text(850, 990, '🔧', 'emoji').setAttribute('font-size', '84');
+  text(840, 1090, 'ferramentas e agentes', 't-label mid');
+  curve(720, 740, 790, 790, 800, 870);
+
+  // rodapé ligando ao post
+  text(540, 1235, 'já tô usando o 🤖 num agente que mexe num sistema meu', 't-label mid').setAttribute('fill', '#c76a12');
+</script>
+</body>
+</html>
