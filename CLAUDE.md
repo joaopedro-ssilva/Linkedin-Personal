@@ -62,6 +62,7 @@ Imagens de post: estilo rascunho com rough.js + fonte Kalam, 1080×1350, renderi
 | 4 | `posts/04-startup-weekend/` | Pitch no Startup Weekend Pelotas (+ legenda de Instagram) | rascunho, falta nome do colega |
 | 5 | `posts/05-harness-workshop/` | Workshop fábrica de software agêntica (+ versão harness guardada) | rascunho, falta nome do workshop e permissão do diagrama |
 | 6 | `posts/06-fundamentos-ia/` | Julgar output de IA ainda exige fundamento | rascunho (12/11/2026), imagem `6-fundamentos.png` |
+| 7 | `posts/07-langchain/` | O que o LangChain faz (aprendendo em público) | rascunho, depende da mudança no simulador |
 
 Próximos: `posts/ideias.md`. Status real no LinkedIn ainda não conferido: o LinkedIn bloqueia acesso automático; pedir ao João o export oficial (Configurações > Privacidade dos dados > Obter uma cópia: Perfil, Compartilhamentos, Comentários) para marcar o que foi publicado.
 
