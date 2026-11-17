@@ -16,7 +16,7 @@
 >
 > No dia a dia eu já uso Claude e Codex pra programar. O LangChain entra numa parte diferente: quando a IA passa a fazer parte do produto que eu tô construindo.
 >
-> Ainda tô no básico, mas já tô aplicando no que tô desenvolvendo. O próximo passo é o terceiro item: usar o histórico de um app meu pra IA gerar um resumo da semana.
+> Ainda tô no básico, mas já tô usando o quarto item num agente que mexe num sistema meu: ele recebe um comando em linguagem natural e faz a alteração no sistema sozinho. O próximo passo é o terceiro item: usar o histórico de um app meu pra IA gerar um resumo da semana.
 >
 > Quem aí já usa LangChain? Vale a pena ou vocês preferem chamar a API direto?
 >
@@ -24,5 +24,5 @@
 
 ## Conferir antes de publicar
 
-- Exemplo do simulador saiu a pedido do João (17/11): ele usa Claude e Codex no dia a dia e diz que já aplica LangChain no que está desenvolvendo. Se ele contar em qual projeto, citar.
+- Exemplo do simulador saiu a pedido do João (17/11): ele usa Claude e Codex no dia a dia e diz que já aplica LangChain no que está desenvolvendo. Em 17/11 ele contou: usa num agente de IA que recebe comandos e faz alterações num sistema dele (provavelmente o da concessionária; não citar o cliente).
 - Primeira versão (esqueleto técnico com antes/depois do parse) foi trocada por esta, mais informativa e menos técnica.
