@@ -1,6 +1,6 @@
 # #7 · O que o LangChain faz (aprendendo em público)
 
-**Status:** rascunho (17/11/2026). Depende do João fazer a mudança no simulador (trocar o parse defensivo de JSON pelo `with_structured_output` com Pydantic) e contar o que aconteceu.
+**Status:** rascunho (17/11/2026).
 **Imagem sugerida:** print do diff antes/depois do código do simulador.
 
 ## Texto (versão informativa, pedida pelo João)
@@ -14,9 +14,9 @@
 > • conectar a IA aos seus dados, como documentos ou o banco da empresa, pra ela responder com base neles (o famoso RAG)
 > • dar ferramentas pra IA usar, como buscar na internet ou consultar uma API, que é a base dos agentes
 >
-> Comecei pelo segundo item. No meu simulador de entrevista, eu tinha um monte de código só pra garantir que a IA devolvesse a nota no formato certo. Com o LangChain, eu descrevo o formato e ele cuida do resto.
+> No dia a dia eu já uso Claude e Codex pra programar. O LangChain entra numa parte diferente: quando a IA passa a fazer parte do produto que eu tô construindo.
 >
-> O próximo passo é o terceiro: usar o histórico de um app meu pra IA gerar um resumo da semana.
+> Ainda tô no básico, mas já tô aplicando no que tô desenvolvendo. O próximo passo é o terceiro item: usar o histórico de um app meu pra IA gerar um resumo da semana.
 >
 > Quem aí já usa LangChain? Vale a pena ou vocês preferem chamar a API direto?
 >
@@ -24,5 +24,5 @@
 
 ## Conferir antes de publicar
 
-- "Comecei pelo segundo item" só vale se ele fez a mudança no simulador. Ajustar o parágrafo com o resultado real (se algum modelo gratuito do OpenRouter não aceitou saída estruturada, contar isso).
+- Exemplo do simulador saiu a pedido do João (17/11): ele usa Claude e Codex no dia a dia e diz que já aplica LangChain no que está desenvolvendo. Se ele contar em qual projeto, citar.
 - Primeira versão (esqueleto técnico com antes/depois do parse) foi trocada por esta, mais informativa e menos técnica.
