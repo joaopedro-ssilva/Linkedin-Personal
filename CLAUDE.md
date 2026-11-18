@@ -96,3 +96,4 @@ Próximos: `posts/ideias.md`. Status real no LinkedIn ainda não conferido: o Li
 - **11/2026:** vagas Sicredi e DOT; roteiro para vagas de IA (RAG, LangChain, banco vetorial).
 - **12/11/2026:** post #6 (fundamentos x IA) com imagem; pasta reorganizada em `perfil/ posts/ curriculos/ experiencia/ faculdade/ projetos/ feedback/` (minúsculas).
 - **13/11/2026:** repositório privado no GitHub criado e sincronizado.
+- **17/11/2026:** post 7 (LangChain) com texto final e imagem; CV atual com o Camarim (SaaS multi-tenant com RLS) no lugar da concessionária, em `curriculos/curriculo-atual.html`.
