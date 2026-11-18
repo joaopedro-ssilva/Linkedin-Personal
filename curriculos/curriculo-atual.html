@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo João Pedro da Silva Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 12mm 15mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Lato", "Calibri", "Segoe UI", sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.34;
+    color: #1d1d1d;
+    background: #fff;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header { text-align: center; margin-bottom: 9pt; }
+  h1 { font-size: 19pt; font-weight: 900; letter-spacing: 0.4pt; }
+  .role { font-size: 11.5pt; font-weight: 700; color: #b4501b; margin-top: 1pt; }
+  .contact { font-size: 9pt; color: #444; margin-top: 3pt; }
+
+  h2 {
+    font-size: 9.6pt;
+    font-weight: 900;
+    letter-spacing: 1.4pt;
+    text-transform: uppercase;
+    border-bottom: 0.8pt solid #9a9a9a;
+    padding-bottom: 1.5pt;
+    margin: 8pt 0 3.5pt;
+  }
+  section > p { text-align: justify; }
+
+  .item { margin-bottom: 4pt; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .item-head strong { font-size: 10.1pt; }
+  .item-head .muted { white-space: nowrap; }
+  .muted { color: #555; font-size: 9pt; }
+  .sub { font-style: italic; color: #555; font-size: 9pt; }
+
+  ul { padding-left: 13pt; margin-top: 1.5pt; }
+  li { margin-bottom: 1pt; }
+
+  .skills p { margin-bottom: 1.5pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>JOÃO PEDRO DA SILVA SILVA</h1>
+  <div class="role">Desenvolvedor Backend · Python, SQL, Dados e IA</div>
+  <div class="contact">Pelotas, RS · +55 53 99128-2947 · jpsx.silva@gmail.com</div>
+  <div class="contact">linkedin.com/in/joaopedro-ssilva · github.com/joaopedro-ssilva</div>
+</header>
+
+<section>
+  <h2>Resumo</h2>
+  <p>Desenvolvedor backend com base em engenharia de dados. Desenvolvo de ponta a ponta o Camarim, um SaaS multi-tenant em produção, com isolamento de dados por Row Level Security no PostgreSQL e testes de integração contra banco real que bloqueiam o deploy. Também construo APIs em Python com FastAPI, com CI e deploy com Docker. No estágio da Compass UOL construí um data lake na AWS. Uso IA no dia a dia (Claude Code e Codex) para ganhar velocidade, revisando tudo o que vai para produção.</p>
+</section>
+
+<section>
+  <h2>Projetos em destaque</h2>
+  <div class="item">
+    <div class="item-head"><strong>Camarim · SaaS de gestão financeira para produtoras de eventos</strong><span class="muted">em produção</span></div>
+    <ul>
+      <li>SaaS multi-tenant de ponta a ponta com Next.js 15, React 19, TypeScript estrito, PostgreSQL (Neon), Drizzle ORM, Better Auth e TanStack Query, publicado na Vercel.</li>
+      <li>Isolamento entre clientes em duas camadas (aplicação e banco) com Row Level Security forçado, permissões por evento com políticas restritivas e auditoria imutável gravada por triggers. Testes de integração contra banco real barram o deploy se algo falhar.</li>
+      <li>Diagnostiquei um bug silencioso de RLS: uma junção fora do escopo da transação devolvia nulo sem erro e deslocava os resultados mensais de clientes fora de São Paulo. Reestruturei a leitura em duas etapas, sem custo extra de banco, e passei a testar com fuso diferente do padrão.</li>
+      <li>Dinheiro em centavos inteiros, upload seguro de imagens (recompressão no servidor, remoção de metadados de localização, bloqueio de arquivos maliciosos), rotas em 15 a 30 ms e auditoria visual automatizada em 7 resoluções, que levou os problemas de layout de 278 para zero.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>Day UP · app de rotina em produção</strong><span class="muted">dayup.biigstudio.com.br · github.com/joaopedro-ssilva/DayUP</span></div>
+    <ul>
+      <li>API REST em FastAPI com PostgreSQL e Redis, deploy com Docker numa VM da Oracle Cloud e 85 testes com pytest no GitHub Actions, incluindo integração contra banco real.</li>
+      <li>Segurança: sessão no servidor, Argon2, CSRF, rate limit e erros de validação que não devolvem a senha.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Experiência</h2>
+
+  <div class="item">
+    <div class="item-head"><strong>Desenvolvedor Freelancer · BiiG Studio</strong><span class="muted">Fev 2026 – Atual</span></div>
+    <div class="sub">Sistemas e sites sob medida para pequenas e médias empresas · biigstudio.com.br</div>
+    <ul>
+      <li>Modelei bancos relacionais e escrevi consultas SQL para relatórios, rotinas de conferência e integridade dos registros.</li>
+      <li>Desenvolvi APIs em Node.js, integrei APIs REST de terceiros e conduzo projetos do requisito à implantação.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><strong>Estagiário de Engenharia de Dados · Compass UOL</strong><span class="muted">Jul 2025 – Dez 2025</span></div>
+    <ul>
+      <li>Construí um data lake na AWS em camadas (raw, trusted e refined) com milhões de registros: enriquecimento via API com Lambda em Python, transformações em PySpark no Glue gravando em Parquet e modelagem em Star Schema.</li>
+      <li>Validei o pipeline com SQL no Athena e entreguei dashboards no QuickSight, avaliados positivamente pelos técnicos.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head"><strong>Produtor de Eventos · Autônomo</strong><span class="muted">Ago 2024 – Jun 2026</span></div>
+    <ul>
+      <li>Eventos com público médio de mais de 1.000 pessoas, decidindo preço e divulgação a partir dos dados de venda.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Formação e certificação</h2>
+  <div class="item">
+    <div class="item-head"><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas · UNISenac Pelotas</strong><span class="muted">Conclusão prevista: Dez 2026</span></div>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>AWS Certified Cloud Practitioner</strong><span class="muted">Dez 2025</span></div>
+  </div>
+</section>
+
+<section class="skills">
+  <h2>Competências</h2>
+  <p><strong>Backend:</strong> Python, FastAPI, Node.js, TypeScript, Drizzle ORM, SQLAlchemy, APIs REST, pytest</p>
+  <p><strong>Banco de dados:</strong> SQL, PostgreSQL (Row Level Security, triggers), Redis, modelagem relacional e dimensional</p>
+  <p><strong>Infra:</strong> Docker, GitHub Actions (CI), Vercel, Linux e terminal, Git</p>
+  <p><strong>Nuvem e dados:</strong> AWS (S3, Lambda, Glue, Athena, QuickSight), PySpark</p>
+  <p><strong>Frontend:</strong> React, Next.js, TanStack Query, Tailwind CSS</p>
+  <p><strong>Idiomas:</strong> Português nativo · Inglês intermediário (leitura técnica fluente)</p>
+</section>
+
+</body>
+</html>

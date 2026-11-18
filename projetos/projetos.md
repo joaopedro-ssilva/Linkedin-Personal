@@ -33,3 +33,13 @@ https://github.com/joaopedro-ssilva/CNN-Api. API em Node.js que roda inferência
 - Pipeline de dados de anúncios (Meta Ads/Google Ads) dos clientes da BiiG, com Airflow, dbt, testes de qualidade de dados e carga incremental na VM da Oracle.
 - Dados abertos de CNPJ da Receita Federal com PySpark (volume).
 - Insights semanais com IA no Day UP: RAG com pgvector + LangChain, fila, observabilidade, avaliação. Fecha as lacunas de vagas de IA (RAG, LangChain, banco vetorial).
+
+## Camarim · gestão inteligente para produtores de eventos (17/11/2026)
+
+SaaS multi-tenant de gestão financeira para produtoras de eventos, em produção na Vercel. Provavelmente é o "sistema para produtores de eventos" citado antes (confirmar se o agente de IA faz parte dele). Fonte: resumo técnico gerado pelo agente do próprio projeto a pedido do João (código não conferido aqui; repositório não público).
+
+- Next.js 15, React 19, TypeScript estrito, PostgreSQL (Neon), Drizzle ORM, Better Auth, TanStack Query, Tailwind CSS 4, Resend, Vercel Blob.
+- Isolamento entre clientes em duas camadas (aplicação e banco): Row Level Security forçado e papel de banco sem privilégio para contornar as regras; permissões por evento com políticas restritivas (só fecham acesso); auditoria imutável gravada por triggers. Testes de integração contra banco real barram o deploy.
+- Bug silencioso: consulta de contexto juntava dados protegidos por RLS fora do escopo da transação; o banco negava a leitura sem erro e a junção devolvia nulo, então o fuso de cada cliente nunca era aplicado e os resultados mensais de quem estava fora de São Paulo saíam deslocados. Correção: leitura em duas etapas no escopo certo, sem custo extra de banco, e testes com fuso diferente do padrão.
+- Dinheiro em centavos inteiros; regras de fuso para festas que viram a madrugada; upload de imagens que recomprime no servidor, remove metadados de localização e recusa arquivos maliciosos.
+- Front: edições otimistas (sem indicador de carregamento), rotas em 15 a 30 ms, auditoria visual automatizada em 7 resoluções (problemas de layout de 278 para zero), landing cerca de 37% mais fluida.
