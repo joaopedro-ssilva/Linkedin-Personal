@@ -77,6 +77,7 @@ Próximos: `posts/ideias.md`. Status real no LinkedIn ainda não conferido: o Li
 
 ## Como trabalhar neste repositório
 
+- Segundo remoto (`personal`): https://github.com/joaopedro-ssilva/Linkedin-Personal. Criado em 21/12/2026, **público por enquanto**; o João vai deixar privado depois.
 - Remoto: https://github.com/joaopedro-ssilva/linkedin (**privado**; manter assim: tem telefone, pretensão salarial, vagas e estratégia de candidatura). O João usa o repo para acessar o contexto de outros lugares (ex.: Claude Code na nuvem). Depois de mudar algo, fazer commit e push.
 - Ambiente original: Windows, VS Code, PowerShell e Git Bash; Chrome em `C:\Program Files\Google\Chrome\Application\chrome.exe` para gerar PDF e PNG. Em outro ambiente, qualquer Chromium headless serve.
 - CV para PDF: `chrome --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=<saida>.pdf file:///<html>`. Conferir sempre que coube em 1 página.
@@ -97,3 +98,4 @@ Próximos: `posts/ideias.md`. Status real no LinkedIn ainda não conferido: o Li
 - **12/11/2026:** post #6 (fundamentos x IA) com imagem; pasta reorganizada em `perfil/ posts/ curriculos/ experiencia/ faculdade/ projetos/ feedback/` (minúsculas).
 - **13/11/2026:** repositório privado no GitHub criado e sincronizado.
 - **17/11/2026:** post 7 (LangChain) com texto final e imagem; CV atual com o Camarim (SaaS multi-tenant com RLS) no lugar da concessionária, em `curriculos/curriculo-atual.html`.
+- **21/12/2026:** conteúdo enviado também para o repo `Linkedin-Personal` (público por enquanto, João ciente; vai deixar privado).
